@@ -1,0 +1,16 @@
+{
+  "name": "cloudflare-web-analytics-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "api",
+    "ui"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace api",
+    "dev:ui": "npm run dev --workspace ui",
+    "build:ui": "npm run build --workspace ui",
+    "sync": "npm run sync --workspace api"
+  }
+}

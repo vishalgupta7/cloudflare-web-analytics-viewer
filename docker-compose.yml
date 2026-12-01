@@ -1,0 +1,30 @@
+services:
+  web-analytics:
+    build:
+      context: ./
+    image: cf-web-analytics:local
+    container_name: ${CONTAINER_NAME:-cf-web-analytics}
+    env_file: .env
+    environment:
+      - CF_API_TOKEN=${CF_API_TOKEN}
+      - CF_ACCOUNT_ID=${CF_ACCOUNT_ID}
+      - CF_SITE_TAG=${CF_SITE_TAG}
+      - BACKFILL_DAYS=${BACKFILL_DAYS:-180}
+      - SYNC_CRON=${SYNC_CRON:-0 * * * *}
+      - API_PORT=3210
+    volumes:
+      - ${DB_DIR:-./api/data}:/app/api/data
+    ports:
+      - "${PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:8080/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"

@@ -1,0 +1,8 @@
+node_modules/
+.env
+api/data/*.sqlite
+api/data/*.sqlite-*
+ui/dist/
+*.log
+.DS_Store
+.claude/
