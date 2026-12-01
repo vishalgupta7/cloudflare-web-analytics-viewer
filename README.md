@@ -16,6 +16,21 @@ Two views: a **Dashboard** for day-to-day monitoring, and a **Reports** page
 for picking a report type, a date range, and taking a screenshot of it —
 similar to how an exported GA4 report reads as separate pages.
 
+### Screenshots
+
+Dashboard, with the pageviews/visits metric toggle:
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+Reports — Audience overview, Geography, Traffic sources, and Pages:
+
+![Audience overview report](docs/screenshots/report-audience.png)
+![Geography report](docs/screenshots/report-geography.png)
+![Traffic sources report](docs/screenshots/report-sources.png)
+![Pages report](docs/screenshots/report-pages.png)
+
+(Shown with synthetic sample data, not a real site's traffic.)
+
 ### Attribution
 
 `ui/public/world-map.svg` and `ui/public/country-names.json` are from
