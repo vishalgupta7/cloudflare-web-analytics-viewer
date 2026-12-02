@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import './env.js';
 import { db, migrate, getSyncState, setSyncState } from './db.js';
 import { CloudflareAnalyticsClient } from './cloudflareClient.js';
 
