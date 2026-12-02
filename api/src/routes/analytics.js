@@ -49,19 +49,32 @@ function metricColumn(req) {
   return req.query.metric === 'visits' ? 'visits' : 'pageviews';
 }
 
-router.get('/summary', (req, res) => {
-  const { fromISO, toISO } = parseRange(req);
-  const row = db.prepare(`
+function summaryTotals(fromISO, toISO, bots) {
+  return db.prepare(`
     SELECT
       COALESCE(SUM(pageviews), 0) AS pageviews,
       COALESCE(SUM(visits), 0) AS visits,
       COUNT(DISTINCT CASE WHEN country_name != '' THEN country_name END) AS countries,
       COUNT(DISTINCT CASE WHEN request_path != '' THEN request_path END) AS pages
     FROM pageview_groups
-    WHERE bucket_minute > ? AND bucket_minute <= ? AND ${botClause(req)}
+    WHERE bucket_minute > ? AND bucket_minute <= ? AND ${bots}
   `).get(fromISO, toISO);
+}
 
-  res.json({ from: fromISO, to: toISO, ...row });
+router.get('/summary', (req, res) => {
+  const { fromISO, toISO } = parseRange(req);
+  const bots = botClause(req);
+  const current = summaryTotals(fromISO, toISO, bots);
+
+  // Previous period: the same duration immediately before `from`, so the
+  // comparison is always apples-to-apples regardless of which preset or
+  // custom range is selected.
+  const durationMs = Math.max(new Date(toISO).getTime() - new Date(fromISO).getTime(), 0);
+  const prevToISO = fromISO;
+  const prevFromISO = new Date(new Date(fromISO).getTime() - durationMs).toISOString();
+  const previous = summaryTotals(prevFromISO, prevToISO, bots);
+
+  res.json({ from: fromISO, to: toISO, ...current, previous: { from: prevFromISO, to: prevToISO, ...previous } });
 });
 
 router.get('/timeseries', (req, res) => {
