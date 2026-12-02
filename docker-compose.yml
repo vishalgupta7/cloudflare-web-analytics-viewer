@@ -12,6 +12,8 @@ services:
       - BACKFILL_DAYS=${BACKFILL_DAYS:-180}
       - SYNC_CRON=${SYNC_CRON:-0 * * * *}
       - API_PORT=3210
+      - AUTH_USER=${AUTH_USER:-}
+      - AUTH_PASSWORD=${AUTH_PASSWORD:-}
     volumes:
       - ${DB_DIR:-./api/data}:/app/api/data
     ports:

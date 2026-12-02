@@ -20,6 +20,17 @@ http {
     root /app/ui/dist;
     index index.html;
 
+    __AUTH_BLOCK__
+
+    # Always reachable without credentials, so Docker's HEALTHCHECK
+    # (which can't send a password) keeps working when auth is enabled.
+    location /api/health {
+      auth_basic off;
+      proxy_pass http://127.0.0.1:3210/api/health;
+      proxy_set_header Host $host;
+      proxy_set_header X-Real-IP $remote_addr;
+    }
+
     location /api/ {
       proxy_pass http://127.0.0.1:3210/api/;
       proxy_set_header Host $host;

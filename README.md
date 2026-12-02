@@ -90,6 +90,22 @@ Open http://localhost:8080. The first sync kicks off automatically a few
 seconds after boot (backfilling `BACKFILL_DAYS`), and then re-syncs on the
 `SYNC_CRON` schedule (default: hourly). You can also hit "Sync now" in the UI.
 
+### Protecting it with a password (optional)
+
+The dashboard has no login by default. If you're exposing it beyond your own
+machine (a VPS, a shared network), set both of these in `.env` first:
+
+```bash
+AUTH_USER=someuser
+AUTH_PASSWORD=some-strong-password
+```
+
+That puts HTTP Basic Auth in front of the whole app — the UI and the API,
+in both Docker (enforced at the nginx layer) and local dev (enforced in the
+Express API directly). `/api/health` stays open without credentials so
+Docker's healthcheck keeps working. Leave both blank (the default) to keep
+it open, which is fine on localhost.
+
 ## 3. Local development (without Docker)
 
 ```bash
@@ -173,9 +189,9 @@ integer, same as Cloudflare's own sampled views.
 
 - **Single site per deployment.** One `.env` = one `CF_SITE_TAG`. Tracking
   multiple sites means running multiple copies (separate `DB_DIR`/`PORT`).
-- **No authentication.** The dashboard has no login — fine on localhost or a
-  private network, but put it behind your own auth/reverse proxy before
-  exposing it to the internet.
+- **Auth is Basic Auth, opt-in.** Set `AUTH_USER`/`AUTH_PASSWORD` in `.env`
+  before exposing this beyond localhost — see "Protecting it with a
+  password" below. Left blank, there's no login at all.
 - **Browser engine/version, OS version, and navigation-type dimensions were
   confirmed by introspecting Cloudflare's live GraphQL schema**, not from
   published documentation. They're requested as one group and the sync falls
