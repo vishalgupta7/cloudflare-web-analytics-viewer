@@ -16,6 +16,25 @@ Two views: a **Dashboard** for day-to-day monitoring, and a **Reports** page
 for picking a report type, a date range, and taking a screenshot of it —
 similar to how an exported GA4 report reads as separate pages.
 
+### Why not Google Analytics?
+
+Cloudflare Web Analytics works from the server-side edge and a lightweight
+beacon script with **no cookies and no persistent visitor IDs** — a
+fundamentally different data model than GA's, which relies on client-side
+cookies/local storage to stitch together sessions and devices. That's also
+why GA (along with other cookie- and session-replay-based tools like Meta
+Pixel, Hotjar, and FullStory) has been a repeated target of California CIPA
+("wiretapping") lawsuits in recent years, while cookie-less analytics
+generally haven't been.
+
+To be clear: that's a property of **Cloudflare's** analytics, not something
+this project adds — and whether a given site needs to care about CIPA, or
+whether any specific analytics setup satisfies it, is a legal question for
+your own counsel, not a claim this README makes. What this project does is
+remove the main practical reason people stick with GA despite that exposure:
+Cloudflare's own dashboard only shows a short, non-exportable window, while
+this gives you history, custom date ranges, and report-style pages.
+
 ### Screenshots
 
 Dashboard, with the pageviews/visits metric toggle:
